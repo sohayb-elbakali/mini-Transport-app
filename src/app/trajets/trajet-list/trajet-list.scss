@@ -1,0 +1,46 @@
+/* Trajet List Specific Styles */
+
+.location-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.location-cell i {
+  font-size: 1rem;
+}
+
+.location-from i {
+  color: #10b981;
+}
+
+.location-to i {
+  color: #ef4444;
+}
+
+.time-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #64748b;
+}
+
+.time-cell i {
+  color: #94a3b8;
+}
+
+.vehicle-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: #dbeafe;
+  color: #0369a1;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.8125rem;
+}
+
+.vehicle-badge i {
+  font-size: 1rem;
+}

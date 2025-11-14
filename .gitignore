@@ -10,6 +10,17 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+package-lock.json
+
+# Database (JSON Server)
+db.json
+
+# Environment files
+.env
+.env.local
+.env.*.local
+environment.ts
+environment.prod.ts
 
 # IDEs and editors
 .idea/
@@ -19,6 +30,9 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
+*.swp
+*.swo
+*~
 
 # Visual Studio Code
 .vscode/*
@@ -41,3 +55,8 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+*.log
+
+# Build files
+*.js.map
+*.css.map

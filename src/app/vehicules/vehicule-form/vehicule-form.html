@@ -1,0 +1,74 @@
+<div class="container">
+  <div class="mb-4">
+    <h2 class="mb-1">
+      <i class="bi bi-truck-front-fill text-primary"></i>
+      {{ isEditMode ? 'Edit' : 'Add' }} Vehicle
+    </h2>
+    <p class="text-muted small mb-0">{{ isEditMode ? 'Update vehicle information' : 'Add a new vehicle to your fleet' }}</p>
+  </div>
+
+  <div class="data-card">
+    <div class="form-container">
+      <form [formGroup]="vehiculeForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="matricule" class="form-label">
+              <i class="bi bi-card-text"></i>
+              <span>License Plate</span>
+            </label>
+            <input type="text" id="matricule" formControlName="matricule" class="form-control" placeholder="e.g., ABC-1234" />
+          </div>
+
+          <div class="form-field">
+            <label for="marque" class="form-label">
+              <i class="bi bi-building"></i>
+              <span>Brand</span>
+            </label>
+            <input type="text" id="marque" formControlName="marque" class="form-control" placeholder="e.g., Mercedes" />
+          </div>
+
+          <div class="form-field">
+            <label for="model" class="form-label">
+              <i class="bi bi-truck"></i>
+              <span>Model</span>
+            </label>
+            <input type="text" id="model" formControlName="model" class="form-control" placeholder="e.g., Sprinter" />
+          </div>
+
+          <div class="form-field">
+            <label for="capacite" class="form-label">
+              <i class="bi bi-people-fill"></i>
+              <span>Capacity</span>
+            </label>
+            <input type="number" id="capacite" formControlName="capacite" class="form-control" placeholder="e.g., 50" />
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="status" class="form-label">
+              <i class="bi bi-info-circle"></i>
+              <span>Status</span>
+            </label>
+            <select id="status" formControlName="status" class="form-control">
+              <option value="available">Available</option>
+              <option value="in_service">In Service</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="vehiculeForm.invalid" class="btn btn-success btn-modern">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>{{ isEditMode ? 'Update Vehicle' : 'Create Vehicle' }}</span>
+          </button>
+          <button type="button" (click)="cancel()" class="btn btn-secondary">
+            <i class="bi bi-x-circle-fill"></i>
+            <span>Cancel</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

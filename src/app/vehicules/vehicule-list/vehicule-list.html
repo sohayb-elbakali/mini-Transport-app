@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">
+        <span class="icon-wrapper bg-primary-light">
+          <i class="bi bi-truck-front-fill text-primary"></i>
+        </span>
+        Vehicles
+      </h2>
+      <p class="page-subtitle">Manage your fleet</p>
+    </div>
+    <a routerLink="/vehicules/new" class="btn btn-primary btn-modern">
+      <i class="bi bi-plus-circle-fill"></i>
+      <span>Add Vehicle</span>
+    </a>
+  </div>
+
+  <div class="data-card">
+    <div class="table-responsive">
+      <table class="table-modern">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>License Plate</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Capacity</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let vehicule of vehicules">
+            <td>
+              <span class="id-badge">{{ vehicule.id }}</span>
+            </td>
+            <td>
+              <div class="cell-primary">{{ vehicule.matricule }}</div>
+            </td>
+            <td>
+              <div class="cell-secondary">{{ vehicule.marque }}</div>
+            </td>
+            <td>
+              <div class="cell-secondary">{{ vehicule.model }}</div>
+            </td>
+            <td>
+              <div class="capacity-badge">
+                <i class="bi bi-people-fill"></i>
+                <span>{{ vehicule.capacite }}</span>
+              </div>
+            </td>
+            <td>
+              <span class="status-badge" [ngClass]="{
+                'status-success': vehicule.status === 'available',
+                'status-warning': vehicule.status === 'in_service',
+                'status-danger': vehicule.status === 'maintenance'
+              }">
+                <span class="status-dot"></span>
+                {{ vehicule.status }}
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="action-buttons">
+                <a [routerLink]="['/vehicules', vehicule.id, 'edit']" class="btn-action btn-action-edit" title="Edit">
+                  <i class="bi bi-pencil-square"></i>
+                </a>
+                <button (click)="deleteVehicule(vehicule.id)" class="btn-action btn-action-delete" title="Delete">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

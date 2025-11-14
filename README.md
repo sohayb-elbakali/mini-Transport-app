@@ -1,59 +1,82 @@
-# TransportApp
+# Transport Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.10.
+A simple web application for managing transport operations, including vehicles and routes. Built with Angular and designed to help track fleet information and journey details.
 
-## Development server
+## What it does
 
-To start a local development server, run:
+This app helps you manage:
+- **Vehicles** - Add, edit, and track your fleet with details like license plates, brands, models, capacity, and status
+- **Routes** - Manage journeys with departure/arrival cities, times, and assigned vehicles
+- **Maps** - View routes on an interactive map
 
+## Getting Started
+
+### Prerequisites
+- Node.js (v18 or higher)
+- npm
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Set up the database:
+```bash
+cp db.sample.json db.json
+```
+
+4. Start the JSON server (in a separate terminal):
+```bash
+npx json-server --watch db.json --port 3000
+```
+
+5. Start the development server:
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+6. Open your browser and go to `http://localhost:4200`
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
+### Build for production
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Features I'm planning to add
 
-## Running unit tests
+- [ ] Real-time vehicle tracking
+- [ ] Driver management
+- [ ] Fuel consumption tracking
+- [ ] Maintenance scheduling and reminders
+- [ ] Route optimization
+- [ ] Analytics dashboard with charts
+- [ ] Mobile app version
+- [ ] PDF reports generation
+- [ ] Multi-language support
+- [ ] Dark mode
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Tech Stack
 
-```bash
-ng test
+- Angular 20
+- TypeScript
+- SCSS
+- Bootstrap Icons
+- Leaflet (for maps)
+
+## Project Structure
+
+```
+src/app/
+├── vehicules/     # Vehicle management
+├── trajets/       # Route management
+├── maps/          # Map visualization
+├── services/      # API services
+└── models/        # Data models
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Built with Angular CLI

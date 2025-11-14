@@ -1,0 +1,83 @@
+<div class="container">
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">
+        <span class="icon-wrapper bg-success-light">
+          <i class="bi bi-geo-alt-fill text-success"></i>
+        </span>
+        Routes
+      </h2>
+      <p class="page-subtitle">Track all journeys</p>
+    </div>
+    <a routerLink="/trajets/new" class="btn btn-primary btn-modern">
+      <i class="bi bi-plus-circle-fill"></i>
+      <span>Add Route</span>
+    </a>
+  </div>
+
+  <div class="data-card">
+    <div class="table-responsive">
+      <table class="table-modern">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Departure</th>
+            <th>Arrival</th>
+            <th>Vehicle</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let trajet of trajets">
+            <td>
+              <span class="id-badge">{{ trajet.id }}</span>
+            </td>
+            <td>
+              <div class="location-cell location-from">
+                <i class="bi bi-geo-fill"></i>
+                <span class="cell-primary">{{ trajet.villeDepart }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="location-cell location-to">
+                <i class="bi bi-geo-fill"></i>
+                <span class="cell-primary">{{ trajet.villeArrivee }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="time-cell">
+                <i class="bi bi-clock"></i>
+                <span>{{ trajet.heureDepart }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="time-cell">
+                <i class="bi bi-clock-fill"></i>
+                <span>{{ trajet.heureArrivee || '-' }}</span>
+              </div>
+            </td>
+            <td>
+              <span *ngIf="trajet.vehiculeId" class="vehicle-badge">
+                <i class="bi bi-truck-front-fill"></i>
+                <span>{{ trajet.vehiculeId }}</span>
+              </span>
+              <span *ngIf="!trajet.vehiculeId" class="cell-secondary">-</span>
+            </td>
+            <td class="text-end">
+              <div class="action-buttons">
+                <a [routerLink]="['/trajets', trajet.id, 'edit']" class="btn-action btn-action-edit" title="Edit">
+                  <i class="bi bi-pencil-square"></i>
+                </a>
+                <button (click)="deleteTrajet(trajet.id)" class="btn-action btn-action-delete" title="Delete">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

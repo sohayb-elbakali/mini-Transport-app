@@ -1,0 +1,102 @@
+<div class="map-container">
+  <!-- Control Panel -->
+  <div class="map-controls card shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title mb-3">
+        <i class="bi bi-map-fill text-primary"></i> Map Controls
+      </h5>
+
+      <!-- Search Location -->
+      <div class="mb-3">
+        <label for="search" class="form-label small fw-bold">Search Location</label>
+        <div class="input-group">
+          <input 
+            type="text" 
+            id="search" 
+            [(ngModel)]="searchLocation" 
+            class="form-control" 
+            placeholder="Enter city or address"
+          />
+          <button (click)="searchOnMap()" class="btn btn-primary">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </div>
+
+      <hr>
+
+      <!-- Route Planning -->
+      <h6 class="mb-2"><i class="bi bi-signpost-2"></i> Plan Route</h6>
+      
+      <div class="mb-2">
+        <label for="origin" class="form-label small">Origin</label>
+        <input 
+          type="text" 
+          id="origin" 
+          [(ngModel)]="origin" 
+          class="form-control form-control-sm" 
+          placeholder="e.g., Rabat, Morocco"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label for="destination" class="form-label small">Destination</label>
+        <input 
+          type="text" 
+          id="destination" 
+          [(ngModel)]="destination" 
+          class="form-control form-control-sm" 
+          placeholder="e.g., Casablanca, Morocco"
+        />
+      </div>
+
+      <div class="d-grid gap-2 mb-3">
+        <button (click)="calculateRoute()" class="btn btn-primary btn-sm">
+          <i class="bi bi-arrow-left-right"></i> Calculate Route
+        </button>
+        <button (click)="clearMarkers()" class="btn btn-secondary btn-sm">
+          <i class="bi bi-x-circle"></i> Clear Markers
+        </button>
+      </div>
+
+      <!-- Route Information -->
+      <div *ngIf="routeDistance" class="route-info">
+        <hr>
+        <h6 class="mb-2"><i class="bi bi-info-circle-fill text-info"></i> Route Info</h6>
+        <div class="card bg-light border-0">
+          <div class="card-body p-2">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small text-muted">
+                <i class="bi bi-rulers"></i> Distance:
+              </span>
+              <span class="fw-bold text-primary">{{ routeDistance }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="small text-muted">
+                <i class="bi bi-clock"></i> Est. Time:
+              </span>
+              <span class="fw-bold text-success">{{ routeDuration }}</span>
+            </div>
+            <div class="mt-2 pt-2 border-top">
+              <small class="text-muted">
+                <i class="bi bi-info-circle"></i> Based on straight-line distance at 60 km/h avg speed
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Display -->
+  <div id="map" class="map-display">
+    <div *ngIf="!isBrowser" class="map-loading">
+      <div class="text-center">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted">Loading map...</p>
+      </div>
+    </div>
+  </div>
+</div>

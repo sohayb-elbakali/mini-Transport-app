@@ -1,0 +1,69 @@
+<div class="container">
+  <div class="mb-4">
+    <h2 class="mb-1">
+      <i class="bi bi-geo-alt-fill text-success"></i>
+      {{ isEditMode ? 'Edit' : 'Add' }} Route
+    </h2>
+    <p class="text-muted small mb-0">{{ isEditMode ? 'Update route information' : 'Create a new route' }}</p>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <form [formGroup]="trajetForm" (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="villeDepart" class="form-label small fw-bold">
+              <i class="bi bi-geo-fill text-success"></i> Departure City
+            </label>
+            <input type="text" id="villeDepart" formControlName="villeDepart" class="form-control" placeholder="e.g., Rabat" />
+          </div>
+
+          <div class="col-md-6">
+            <label for="villeArrivee" class="form-label small fw-bold">
+              <i class="bi bi-geo-fill text-danger"></i> Arrival City
+            </label>
+            <input type="text" id="villeArrivee" formControlName="villeArrivee" class="form-control" placeholder="e.g., Casablanca" />
+          </div>
+
+          <div class="col-md-6">
+            <label for="heureDepart" class="form-label small fw-bold">
+              <i class="bi bi-clock"></i> Departure Time
+            </label>
+            <input type="time" id="heureDepart" formControlName="heureDepart" class="form-control" />
+          </div>
+
+          <div class="col-md-6">
+            <label for="heureArrivee" class="form-label small fw-bold">
+              <i class="bi bi-clock-fill"></i> Arrival Time <span class="text-muted">(optional)</span>
+            </label>
+            <input type="time" id="heureArrivee" formControlName="heureArrivee" class="form-control" />
+          </div>
+
+          <div class="col-12">
+            <label for="vehiculeId" class="form-label small fw-bold">
+              <i class="bi bi-truck"></i> Vehicle
+            </label>
+            <select id="vehiculeId" formControlName="vehiculeId" class="form-select">
+              <option [value]="null">-- Select a vehicle --</option>
+              <option *ngFor="let vehicule of vehicules" [value]="vehicule.id">
+                {{ vehicule.matricule }} - {{ vehicule.marque }} {{ vehicule.model }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="d-flex gap-2">
+          <button type="submit" [disabled]="trajetForm.invalid" class="btn btn-primary">
+            <i class="bi bi-check-circle"></i>
+            {{ isEditMode ? 'Update' : 'Create' }}
+          </button>
+          <button type="button" (click)="cancel()" class="btn btn-secondary">
+            <i class="bi bi-x-circle"></i> Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

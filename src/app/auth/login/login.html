@@ -1,0 +1,61 @@
+<div class="login-container">
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-md-5 col-lg-4">
+        <div class="card shadow-lg border-0">
+          <div class="card-body p-4">
+            <div class="text-center mb-3">
+              <i class="bi bi-truck-front-fill" style="font-size: 3rem; color: #0ea5e9;"></i>
+              <h3 class="mt-2 mb-1 fw-bold">Transport Manager</h3>
+              <p class="text-muted small mb-0">Sign in to your account</p>
+            </div>
+            
+            <form (ngSubmit)="onSubmit()">
+              <div class="mb-3">
+                <label for="username" class="form-label small">Username</label>
+                <input 
+                  type="text" 
+                  id="username" 
+                  [(ngModel)]="username" 
+                  name="username"
+                  class="form-control" 
+                  placeholder="admin"
+                  required 
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label small">Password</label>
+                <input 
+                  type="password" 
+                  id="password" 
+                  [(ngModel)]="password" 
+                  name="password"
+                  class="form-control" 
+                  placeholder="admin"
+                  required 
+                />
+              </div>
+
+              <div *ngIf="errorMessage" class="alert alert-danger py-2 small" role="alert">
+                <i class="bi bi-exclamation-circle"></i> {{ errorMessage }}
+              </div>
+
+              <div class="d-grid mb-2">
+                <button type="submit" class="btn btn-primary">
+                  Sign In
+                </button>
+              </div>
+
+              <div class="text-center">
+                <small class="text-muted">
+                  Use: admin / admin
+                </small>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

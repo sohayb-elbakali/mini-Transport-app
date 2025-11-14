@@ -1,0 +1,45 @@
+{
+  "vehicules": [
+    {
+      "id": "1",
+      "matricule": "12345-AR",
+      "marque": "Toyota",
+      "model": "Hiace",
+      "capacite": 16,
+      "status": "available"
+    },
+    {
+      "id": "2",
+      "matricule": "67890-BR",
+      "marque": "Mercedes",
+      "model": "Sprinter",
+      "capacite": 20,
+      "status": "in_service"
+    }
+  ],
+  "trajets": [
+    {
+      "id": "1",
+      "villeDepart": "Rabat",
+      "villeArrivee": "Casablanca",
+      "heureDepart": "08:00",
+      "heureArrivee": "09:30",
+      "vehiculeId": 1
+    },
+    {
+      "id": "2",
+      "villeDepart": "Casablanca",
+      "villeArrivee": "Marrakech",
+      "heureDepart": "10:00",
+      "heureArrivee": "13:00",
+      "vehiculeId": 2
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "admin"
+    }
+  ]
+}
